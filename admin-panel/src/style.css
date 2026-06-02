@@ -1,0 +1,365 @@
+:root {
+  color-scheme: dark;
+  background: #08101f;
+  color: #f8fafc;
+  font-family: Inter, system-ui, sans-serif;
+  --surface: rgba(15, 23, 42, 0.95);
+  --surface-strong: rgba(15, 23, 42, 0.98);
+  --border: rgba(96, 165, 250, 0.14);
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.18);
+  --success: #14b8a6;
+  --warning: #f59e0b;
+  --text-muted: #cbd5e1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.18), transparent 26%),
+    radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.16), transparent 20%),
+    linear-gradient(180deg, #040712 0%, #080f1c 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.dashboard-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 28px 56px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 32px;
+  border-radius: 32px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.24);
+}
+
+.dashboard-header .eyebrow {
+  display: inline-flex;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  line-height: 1.03;
+}
+
+.hero-copy {
+  margin-top: 18px;
+  max-width: 680px;
+  color: #cbd5e1;
+  line-height: 1.75;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ghost-button,
+.primary-button,
+.secondary-button {
+  padding: 14px 24px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ghost-button {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.status-chip {
+  display: inline-flex;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #bfdbfe;
+  font-size: 0.95rem;
+}
+
+.stats-grid,
+.dashboard-grid,
+.bottom-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.84));
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.stat-card strong {
+  font-size: 2.8rem;
+  color: #eef2ff;
+  display: block;
+}
+
+.warning-card {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.14), rgba(30, 41, 59, 0.88));
+}
+
+.success-card {
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.12), rgba(15, 23, 42, 0.9));
+}
+
+.dashboard-grid {
+  grid-template-columns: 1.2fr 0.8fr;
+  margin-bottom: 32px;
+}
+
+.chart-panel,
+.task-panel,
+.profile-panel,
+.form-panel {
+  padding: 28px;
+  border-radius: 32px;
+  background: rgba(8, 16, 31, 0.98);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.22);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.panel-header p {
+  margin: 0;
+  color: #9fb3c8;
+}
+
+.chart-wrapper {
+  height: 320px;
+}
+
+.task-list {
+  display: grid;
+  gap: 16px;
+}
+
+.task-card {
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.task-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.task-card strong {
+  color: #eef2ff;
+  font-size: 1rem;
+  display: block;
+}
+
+.task-card p {
+  color: #9fb3c8;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin: 8px 0 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.status-pill.pending {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+.status-pill.in_progress {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+
+.status-pill.completed {
+  background: rgba(20, 184, 166, 0.18);
+  color: #a7f3d0;
+}
+
+.task-card time {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.profile-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.profile-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(12, 18, 33, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.profile-card strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.profile-card span {
+  color: #cbd5e1;
+}
+
+.profile-card small {
+  display: block;
+  margin-top: 10px;
+  color: #7c96b3;
+}
+
+.task-form {
+  display: grid;
+  gap: 18px;
+}
+
+.task-form label {
+  display: grid;
+  gap: 10px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.93);
+  color: #eef2ff;
+  padding: 16px 18px;
+  font-size: 1rem;
+}
+
+.task-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #818cf8, #14b8a6);
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: rgba(71, 85, 105, 0.18);
+  color: #e2e8f0;
+}
+
+.alert {
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+}
+
+.alert.error {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fecdd3;
+}
+
+.alert.success {
+  background: rgba(52, 211, 153, 0.14);
+  color: #d1fae5;
+}
+
+.empty-state {
+  border-radius: 24px;
+  padding: 28px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px dashed rgba(148, 163, 184, 0.18);
+  color: #94a3b8;
+}
+
+@media (max-width: 980px) {
+  .dashboard-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .dashboard-shell {
+    padding: 20px 16px 32px;
+  }
+
+  .dashboard-header {
+    padding: 24px;
+  }
+}

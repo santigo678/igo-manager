@@ -1,0 +1,16 @@
+{
+  "name": "igo-manager",
+  "private": true,
+  "workspaces": [
+    "admin-panel",
+    "app"
+  ],
+  "scripts": {
+    "install": "npm install",
+    "dev:admin": "npm --workspace admin-panel run dev",
+    "dev:mobile": "npm --workspace app start",
+    "build:admin": "npm --workspace admin-panel run build",
+    "build:mobile": "npm --workspace app run build",
+    "lint": "npm --workspace admin-panel run lint || true"
+  }
+}
