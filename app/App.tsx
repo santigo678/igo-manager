@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { supabase } from './src/lib/supabase';
+import { Session } from '@supabase/supabase-js';
 
 type Task = {
   id: string;
@@ -41,12 +42,14 @@ type FilterValue = typeof FILTERS[number]['value'];
 
 export default function App() {
   const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('Introduce tu correo para recibir el enlace de acceso.');
+  const [code, setCode] = useState(''); 
+  const [isCodeSent, setIsCodeSent] = useState(false); 
+  const [message, setMessage] = useState('Introduce tu correo para recibir el código de acceso.');
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [filter, setFilter] = useState<FilterValue>('all');
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [isAuthenticating, setIsAuthenticating] = useState(true);
 
   const fetchTasks = async () => {
@@ -66,7 +69,6 @@ export default function App() {
     setLoading(false);
   };
 
-  // Check session on mount
   useEffect(() => {
     const checkSession = async () => {
       try {
@@ -84,7 +86,6 @@ export default function App() {
 
     checkSession();
 
-    // Listen for auth state changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session);
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
@@ -110,7 +111,34 @@ export default function App() {
       return;
     }
 
-    setMessage('Revisa tu correo para el enlace mágico de acceso.');
+    // Actualizado a 8 dígitos
+    setMessage('Introduce el código de 8 dígitos enviado a tu correo.');
+    setIsCodeSent(true);
+  };
+
+  const handleVerifyCode = async () => {
+    // Actualizado a 8 dígitos
+    if (!code || code.length !== 8) {
+      Alert.alert('Código incompleto', 'Por favor ingresa los 8 dígitos.');
+      return;
+    }
+
+    setSending(true);
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token: code,
+      type: 'magiclink'
+    });
+    setSending(false);
+
+    if (error) {
+      Alert.alert('Error de verificación', 'El código es incorrecto o ha expirado.');
+      return;
+    }
+
+    Alert.alert('¡Bienvenido!', 'Sesión iniciada con éxito.');
+    setIsCodeSent(false);
+    setCode('');
     setEmail('');
   };
 
@@ -158,21 +186,50 @@ export default function App() {
           <View style={styles.cardPanel}>
             <Text style={styles.panelTitle}>Acceso rápido</Text>
             <Text style={styles.panelText}>{message}</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="Correo electrónico"
-              placeholderTextColor="#94a3b8"
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              autoCapitalize="none"
-            />
-            <TouchableOpacity style={styles.primaryButton} onPress={handleSendLink} disabled={sending}>
-              <Text style={styles.primaryButtonText}>{sending ? 'Enviando enlace...' : 'Enviar enlace mágico'}</Text>
-            </TouchableOpacity>
+            
+            {!isCodeSent ? (
+              <>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Correo electrónico"
+                  placeholderTextColor="#94a3b8"
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+                <TouchableOpacity style={styles.primaryButton} onPress={handleSendLink} disabled={sending}>
+                  <Text style={styles.primaryButtonText}>{sending ? 'Enviando...' : 'Enviar código OTP'}</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <TextInput
+                  style={styles.input}
+                  placeholder="00000000" // Cambiado a 8 ceros de guía
+                  placeholderTextColor="#94a3b8"
+                  value={code}
+                  onChangeText={setCode}
+                  keyboardType="number-pad"
+                  maxLength={8} // Cambiado a un máximo de 8 caracteres
+                />
+                <TouchableOpacity style={styles.primaryButton} onPress={handleVerifyCode} disabled={sending}>
+                  <Text style={styles.primaryButtonText}>{sending ? 'Verificando...' : 'Verificar e Iniciar Sesión'}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                  style={{ marginTop: 14, alignItems: 'center' }} 
+                  onPress={() => { 
+                    setIsCodeSent(false); 
+                    setMessage('Introduce tu correo para recibir el código de acceso.'); 
+                  }}
+                >
+                  <Text style={{ color: '#93c5fd', fontSize: 13, fontWeight: '600' }}>Volver a intentar con otro correo</Text>
+                </TouchableOpacity>
+              </>
+            )}
           </View>
 
-          <View style={styles.cardPanel}> 
+          <View style={styles.cardPanel}>
             <Text style={styles.panelTitle}>Filtrar tareas</Text>
             <View style={styles.filterRow}>
               {FILTERS.map((item) => (
@@ -214,7 +271,7 @@ export default function App() {
               <View key={task.id} style={styles.taskCard}>
                 <View style={styles.taskTopRow}>
                   <Text style={styles.taskTitle}>{task.title}</Text>
-                  <View style={styles.statusBadge}> 
+                  <View style={styles.statusBadge}>
                     <Text style={styles.statusBadgeText}>{STATUS_LABELS[task.status] ?? task.status}</Text>
                   </View>
                 </View>
