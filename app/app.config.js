@@ -10,8 +10,17 @@ module.exports = ({ config }) => ({
   version: '1.0.0',
   scheme: 'igo-manager',
   platforms: ['ios', 'android', 'web'],
+  web: {
+    build: {
+      babel: {
+        include: ['expo-modules-core']
+      }
+    },
+    bundler: 'webpack'
+  },
   extra: {
     supabaseUrl: process.env.SUPABASE_URL || 'https://your-project-ref.supabase.co',
-    supabaseAnonKey: process.env.SUPABASE_ANON_KEY || 'your-anon-public-key'
+    supabaseAnonKey: process.env.SUPABASE_ANON_KEY || 'your-anon-public-key',
+    expoUrl: process.env.EXPO_URL || 'http://localhost:19006'
   }
 });

@@ -9,7 +9,9 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
+  useWindowDimensions,
+  Platform
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { supabase } from './src/lib/supabase';
@@ -44,6 +46,8 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [filter, setFilter] = useState<FilterValue>('all');
+  const [session, setSession] = useState(null);
+  const [isAuthenticating, setIsAuthenticating] = useState(true);
 
   const fetchTasks = async () => {
     setLoading(true);
@@ -62,8 +66,33 @@ export default function App() {
     setLoading(false);
   };
 
+  // Check session on mount
   useEffect(() => {
-    fetchTasks();
+    const checkSession = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        setSession(session);
+        if (session) {
+          fetchTasks();
+        }
+      } catch (error) {
+        console.error('Session check failed:', error);
+      } finally {
+        setIsAuthenticating(false);
+      }
+    };
+
+    checkSession();
+
+    // Listen for auth state changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      setSession(session);
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        fetchTasks();
+      }
+    });
+
+    return () => subscription?.unsubscribe();
   }, []);
 
   const handleSendLink = async () => {
